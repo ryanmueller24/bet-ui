@@ -1,4 +1,5 @@
 import { useRoster } from '../hooks/useRoster';
+import { NFL_POSITIONS } from '../constants/nfl_positions';
 
 interface NflTeamRosterProps {
   teamId: string;
@@ -30,25 +31,51 @@ function NflTeamRoster({ teamId }: NflTeamRosterProps) {
     return <div className="nfl-team-roster">No roster found</div>;
   }
 
+  // Group players by position
+  const playersByPosition = data.players.reduce((acc, player) => {
+    const position = player.position;
+    if (!acc[position]) {
+      acc[position] = [];
+    }
+    acc[position].push(player);
+    return acc;
+  }, {} as Record<string, typeof data.players>);
+
+  // Use the order from NFL_POSITIONS constant
+  const positionOrder = NFL_POSITIONS;
+
   return (
     <div className="nfl-team-roster">
       <h3>Team Roster ({data.total} players)</h3>
-      <div className="nfl-team-roster-container">
-        {data.players.map((player) => (
-          <button key={player.id} className="nfl-team-roster-item" onClick={() => console.log(`Clicked on ${player.name}`)}>
-            <img 
-              src={player.headshot} 
-              alt={player.name} 
-              style={{width: '50%', height: '50%'}} 
-            />
-            <div className="player-info">
-              <p><strong>{player.name}</strong></p>
-              <p>{player.position}</p>
-              <p>{player.jersey ? `#${player.jersey}` : 'No Number'}</p>
+      
+      {positionOrder.map((position) => {
+        const playersAtPosition = playersByPosition[position];
+        if (!playersAtPosition || playersAtPosition.length === 0) {
+          return null; // Don't render section if no players at this position
+        }
+
+        return (
+          <div key={position} className="position-section">
+            <h4 className="position-header">{position}s ({playersAtPosition.length})</h4>
+            <div className="nfl-team-roster-container">
+              {playersAtPosition.map((player) => (
+                <button key={player.id} className="nfl-team-roster-item" onClick={() => console.log(`Clicked on ${player.name}`)}>
+                  <img 
+                    src={player.headshot} 
+                    alt={player.name} 
+                    style={{width: '50%', height: '50%'}} 
+                  />
+                  <div className="player-info">
+                    <p><strong>{player.name}</strong></p>
+                    <p>{player.position}</p>
+                    <p>{player.jersey ? `#${player.jersey}` : 'No Number'}</p>
+                  </div>
+                </button>
+              ))}
             </div>
-          </button>
-        ))}
-      </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

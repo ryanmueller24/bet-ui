@@ -80,3 +80,30 @@ h3 {
     margin: 2px 0;
     font-size: 12px;
 }
+
+.position-section {
+    margin-bottom: 30px;
+}
+
+.position-header {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #ddd;
+    text-align: left;
+}
+
+.position-group {
+    margin-bottom: 30px;
+}
+
+.position-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #ddd;
+}
