@@ -1,14 +1,13 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import Home from './pages/home'
+import TeamDetail from './pages/teamDetail'
 
 function App() {
-
   return (
-    <>
-      <h1>Hi from Bet UI</h1>
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/nfl-team/:teamId" element={<TeamDetail />} />
+    </Routes>
   )
 }
 
