@@ -4,5 +4,6 @@ export const API_CONFIG = {
       TEAMS: '/teams',
       TEAM_STATS: '/teams/{teamId}',
       TEAM_ROSTER: '/teams/{teamId}/players',
+      PLAYER_STATS: '/players/{playerId}/stats/{position}',
     }
   };

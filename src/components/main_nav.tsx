@@ -3,10 +3,12 @@ import { API_CONFIG } from '../config/api';
 import { useNavigate } from 'react-router-dom';
 import '../components/components.css'
 
-function MainNav() {
+function MainNav(props: { title: string }) {
   const [teams, setTeams] = useState<any[]>([]);
   const navigate = useNavigate();
   const API_URL = API_CONFIG.BASE_URL + API_CONFIG.ENDPOINTS.TEAMS;
+
+  const title = props.title;
 
   // Move useEffect inside the component
   useEffect(() => {
@@ -27,6 +29,7 @@ function MainNav() {
       <button onClick={() => handleTeamClick()}> 
             Back
       </button>
+      <h1 className="home-title">{title}</h1>
     </div>
   );
 }

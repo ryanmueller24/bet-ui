@@ -6,10 +6,12 @@ import NflTeamRoster from '../components/nfl_team_roster'
 import { useTeamStats } from '../hooks/useTeamStats.ts'
 
 function TeamDetail() {
-    const { teamId } = useParams()
-    const location = useLocation()
-    const teamName = location.state?.teamName || `No Team Selected`
-    const { data, isLoading, error } = useTeamStats(teamId || '');
+  const { teamId } = useParams()
+  const location = useLocation()
+  const teamName = location.state?.teamName || `No Team Selected`
+  const { data, isLoading, error } = useTeamStats(teamId || '');
+
+  const title = `Team Stats for: ${teamName}`
     
       // Handle loading state
   if (isLoading) {
@@ -28,9 +30,8 @@ function TeamDetail() {
     
     return (
       <div className="team-detail-container">
-        <MainNav />
+        <MainNav title={title}/>
         <div className="team-detail-component">
-          <h1 className="home-title">Team Stats for: {teamName}</h1>
           {data && (
             <img src={data.team.logo} alt={data.team.displayName} style={{width: '100px', height: '100px', marginRight: '10px'}} />
           )}

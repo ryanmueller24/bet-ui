@@ -1,5 +1,7 @@
 import { useRoster } from '../hooks/useRoster';
 import { NFL_POSITIONS } from '../constants/nfl_positions';
+import { useState } from 'react';
+import NflTeamStats from './nfl_indiv_stats';
 
 interface NflTeamRosterProps {
   teamId: string;
@@ -7,6 +9,8 @@ interface NflTeamRosterProps {
 
 function NflTeamRoster({ teamId }: NflTeamRosterProps) {
   const { data, isLoading, error, isFetching } = useRoster(teamId);
+  const [isPopupOpen, setPopupOpen] = useState(false);
+  const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
   
   // Debug logging
   console.log(`📊 Roster Component for team ${teamId}:`, {
@@ -30,6 +34,11 @@ function NflTeamRoster({ teamId }: NflTeamRosterProps) {
   if (!data?.players) {
     return <div className="nfl-team-roster">No roster found</div>;
   }
+
+  const handlePlayerClick = (player: any) => {
+    setSelectedPlayer(player);
+    setPopupOpen(true);
+  };
 
   // Group players by position
   const playersByPosition = data.players.reduce((acc, player) => {
@@ -70,7 +79,7 @@ function NflTeamRoster({ teamId }: NflTeamRosterProps) {
             <h4 className="position-header">{position}s ({playersAtPosition.length})</h4>
             <div className="nfl-team-roster-container">
               {playersAtPosition.map((player) => (
-                <button key={player.id} className="nfl-team-roster-item" onClick={() => console.log(`Clicked on ${player.name}`)}>
+                <button key={player.id} className="nfl-team-roster-item" onClick={() => handlePlayerClick(player)}>
                   <img 
                     src={player.headshot} 
                     alt={player.name} 
@@ -110,8 +119,18 @@ function NflTeamRoster({ teamId }: NflTeamRosterProps) {
           </div>
         </div>
       )}
+
+    {isPopupOpen && (
+        <div className="popup-overlay" onClick={() => setPopupOpen(false)}>
+          <div className="popup-box" onClick={(e) => e.stopPropagation()}>
+            <h3>{selectedPlayer?.name}</h3>
+             <NflTeamStats playerId={selectedPlayer.id} position={selectedPlayer.position_abbreviation} player={selectedPlayer} />
+            <button onClick={() => setPopupOpen(false)}>Close</button>
+          </div>
+        </div>
+      )}
     </div>
-  );
+);
 }
 
 export default NflTeamRoster;

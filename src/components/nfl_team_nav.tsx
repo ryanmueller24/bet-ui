@@ -26,13 +26,18 @@ function NflTeamNav() {
   }
 
   return (
-    <div className="nfl-team-nav">
-      {data.teams.map(team => (
-        <button key={team.abbreviation} onClick={() => handleTeamClick(team.id, team.displayName)}> 
-          <img src={team.logo} alt={team.displayName} style={{width: '30px', height: '30px', marginRight: '10px'}} />
-          {team.displayName} 
-        </button>
-      ))}
+    <div>
+      <div>      
+        <h1 className="home-title">Team Insights</h1>
+      </div>
+      <div className="nfl-team-nav">
+        {data.teams.map(team => (
+          <button key={team.abbreviation} onClick={() => handleTeamClick(team.id, team.displayName)}> 
+            <img src={team.logo} alt={team.displayName} style={{width: '30px', height: '30px', marginRight: '10px'}} />
+            {team.displayName} 
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
